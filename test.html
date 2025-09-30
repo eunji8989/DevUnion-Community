@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>게시판 예제 (테이블)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        /* 글 작성 영역 */
+        .input-row {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .input-row input {
+            padding: 5px;
+            margin-right: 5px;
+        }
+
+        .input-row button {
+            padding: 5px 10px;
+        }
+
+        /* 테이블 스타일 */
+        table {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: #fff;
+            table-layout: fixed;
+            /* 고정 레이아웃으로 폭 비율 적용 */
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #f5f5f5;
+        }
+
+        th:nth-child(1),
+        td:nth-child(1) {
+            width: 10%;
+        }
+
+        th:nth-child(2),
+        td:nth-child(2) {
+            width: 50%;
+            text-align: left;
+            padding-left: 10px;
+/*            min-width: 200px;*/
+        }
+
+        th:nth-child(3),
+        td:nth-child(3) {
+            width: 20%;
+/*            min-width: 120px;*/
+        }
+
+        th:nth-child(4),
+        td:nth-child(4) {
+            width: 20%;
+/*            min-width: 100px;*/
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h2>게시판 (Table)</h2>
+
+    <div class="input-row">
+        <input type="text" id="title" placeholder="제목">
+        <input type="text" id="author" placeholder="작성자">
+        <button id="addBtn">글 작성</button>
+    </div>
+
+    <table id="board-table">
+        <thead>
+            <tr>
+                <th>번호</th>
+                <th>제목</th>
+                <th>작성자</th>
+                <th>날짜</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- 게시글 목록 -->
+        </tbody>
+    </table>
+
+    <script>
+        let posts = JSON.parse(localStorage.getItem('posts')) || [];
+
+        // 게시판 렌더링
+        function renderBoard() {
+            const tbody = document.querySelector('#board-table tbody');
+            tbody.innerHTML = '';
+
+            posts.forEach((post, index) => {
+                const tr = document.createElement('tr');
+
+                // 테이블 내용
+                tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td class="title">${post.title}</td>
+            <td>${post.author}</td>
+            <td>${post.date}</td>
+        `;
+
+                // 제목 클릭 시 상세페이지 이동 (예: 링크)
+                tr.querySelector('.title').addEventListener('click', () => {
+                    // 실제 상세페이지 이동 구현 필요
+                    alert(`"${post.title}" 글 상세페이지로 이동`);
+                });
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 글 추가
+        document.getElementById('addBtn').addEventListener('click', () => {
+            const title = document.getElementById('title').value.trim();
+            const author = document.getElementById('author').value.trim();
+            if (!title || !author) return alert('제목과 작성자를 입력해주세요!');
+            const date = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+            posts.push({
+                title,
+                author,
+                date
+            });
+            localStorage.setItem('posts', JSON.stringify(posts));
+            renderBoard();
+            document.getElementById('title').value = '';
+            document.getElementById('author').value = '';
+        });
+
+        // 초기 렌더링
+        renderBoard();
+    </script>
+
+</body></html>
