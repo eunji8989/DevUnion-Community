@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="nav-container">
+            <img class="nav-img" src="./img/logo.png">
+            <div class="nav-item" style="flex-grow: 2"></div>
+            <button class="nav-item">게시판</button>
+            <button class="nav-item">마이페이지</button>
+            <button class="nav-item loginsize" id="login-btn">로그인</button>
+        </div>
+
+        <script>
+            const loginBtn = document.getElementById('login-btn');
+            let isLoggedIn = false;
+
+            loginBtn.addEventListener('click', () => {
+                isLoggedIn = !isLoggedIn;
+                loginBtn.textContent = isLoggedIn ? '로그아웃' : '로그인';
+            });
+        </script>
+
+
+        <div class="main-container">
+
+            <div class="slide-container">
+                <div class="slides">
+                    <div class="slide"><img src="./img/slide-img.png" alt="slide1"></div>
+                    <div class="slide"><img src="./img/slide-img.png" alt="slide2"></div>
+                    <div class="slide"><img src="./img/logo.png" alt="slide3"></div>
+                </div>
+
+                <button class="prev">❮</button>
+                <button class="next">❯</button>
+            </div>
+
+
+            <script>
+                const slidesWrapper = document.querySelector('.slides');
+                const slideItems = document.querySelectorAll('.slide');
+                const slideCount = slideItems.length;
+                let currentIndex = 0;
+
+                function updateSlide() {
+                    slidesWrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+                }
+
+                document.querySelector('.next').addEventListener('click', () => {
+                    currentIndex = (currentIndex + 1) % slideCount;
+                    updateSlide();
+                });
+
+                document.querySelector('.prev').addEventListener('click', () => {
+                    currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+                    updateSlide();
+                });
+
+                setInterval(() => {
+                    currentIndex = (currentIndex + 1) % slideCount;
+                    updateSlide();
+                }, 8000);
+            </script>
+
+            <div class="content-container">
+                <h4>DevUnion 동아리 사이트입니다</h4>
+                <p>게시판에 백준 문제풀이를 올려보세요!</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-container">
+       <div class="footer-link">
+           <a href="https://github.com/devunion2025" class="links">GitHub</a>
+           <a href="https://drive.google.com/drive/folders/15j5HzntC6XGpQoh2WjeDHjVJTEAbcenB?usp=drive_link" 
+           class="links">Google Drive</a>
+       </div>
+        <p style="font-size: 10px;">&copy; 2025 DevUnion. All rights reserved.</p>
+    </div>
+
+</body></html>
