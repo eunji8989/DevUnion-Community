@@ -10,10 +10,10 @@ body {
 
 .footer-container {
     width: 100vw;
-    background-color: lightgray;
+    background-color: dimgray;
     float: left;
     text-align: center;
-    color: dimgray;
+    color: #fff;
     padding: 10px 0;
 }
 .footer-container p {
@@ -35,7 +35,7 @@ body {
 
 .links {
     text-decoration: none;
-    color: dimgray;
+    color: #fff;
     font-size: 13px;
     margin: 0 10px;
 }
@@ -44,6 +44,7 @@ body {
 .login-title {
     text-align: center;
     margin-top: 0;
+    color: #343a40;
 }
 
 .login-content {
@@ -54,6 +55,7 @@ body {
     box-sizing: border-box;
     padding: 35px 0;
     border-radius: 10px;
+/*    border: 0.01px solid dimgrey;*/
     display: flex;
     background-color: darkgray;
 }
@@ -70,6 +72,7 @@ body {
     height: 50px;
     margin: 20px 0;
     border-radius: 5px;
+/*    border: 0.01px solid grey;*/
     border: 0;
     padding: 0 20px;
     background-color: #fff;
@@ -83,6 +86,6 @@ body {
 
 .sub-button {
     background-color: #f5f5f4;
-    color: dimgray;
+    color: #343a40;
     border: 0;
 }
