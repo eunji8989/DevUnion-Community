@@ -109,17 +109,17 @@ p {
 
 .footer-container {
     width: 100vw;
-    background-color: #666;
+    background-color: lightgrey;
     float: left;
     text-align: center;
-    color: #fff;
+    color: dimgray;
     padding: 10px 0;
 }
 .footer-container p {
     margin: 5px;
 }
 
-.container {
+.index-container {
     width: 80%;
     margin: 0 auto;
     flex: 1;
@@ -133,7 +133,7 @@ p {
 
 .links {
     text-decoration: none;
-    color: #fff;
+    color: dimgray;
     font-size: 13px;
     margin: 0 10px;
 }

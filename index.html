@@ -4,16 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="index.css">
+    <title>DevUnion</title>
+    <link rel="stylesheet" href="./css/index.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="index-container">
 
         <div id="navbar"></div>
-
 
         <div class="main-container">
 
@@ -53,7 +52,6 @@
                     currentIndex = (currentIndex + 1) % slideCount;
                     updateSlide();
                 }, 8000);
-
             </script>
 
             <div class="content-container">
@@ -67,28 +65,32 @@
     <div id="footer"></div>
 
     <script>
-        //공통 html 연결
-        fetch('nav.html')
+        fetch('./html/nav.html')
             .then(res => res.text())
             .then(data => {
                 document.getElementById('navbar').innerHTML = data;
 
                 const loginBtn = document.getElementById('login-btn');
-                let isLoggedIn = false;
+                let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true' ||
+                    new URLSearchParams(window.location.search).get('loggedIn') === 'true';
+
+                loginBtn.textContent = isLoggedIn ? '로그아웃' : '로그인';
 
                 loginBtn.addEventListener('click', () => {
-                    isLoggedIn = !isLoggedIn;
-                    loginBtn.textContent = isLoggedIn ? '로그아웃' : '로그인';
+                    if (!isLoggedIn) {
+                        window.location.href = './html/login.html';
+                    } else {
+                        isLoggedIn = false;
+                        loginBtn.textContent = '로그인';
+                        localStorage.removeItem('isLoggedIn');
+                    }
                 });
 
             });
 
-        fetch('footer.html')
+        fetch('./html/footer.html')
             .then(res => res.text())
             .then(data => document.getElementById('footer').innerHTML = data);
-
     </script>
 
-</body>
-
-</html>
+</body></html>

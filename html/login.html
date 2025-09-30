@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevUnion</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+    <div class="login-container">
+
+        <div class="login-title">
+            <h1>DevUnion</h1>
+        </div>
+
+
+        <div class="login-content">
+
+            <form>
+                <input type="text" class="login-button" placeholder="아이디를 입력하세요">
+                <input type="password" class="login-button mt-0" placeholder="비밀번호를 입력하세요">
+
+                <div style="margin: 17px">
+                    <hr>
+                </div>
+                <button type="submit" class="login-button" id="login-submit">로그인</button>
+
+            </form>
+
+            <script>
+                const loginSubmit = document.getElementById('login-submit');
+
+                loginSubmit.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.location.href = '../index.html?loggedIn=true';
+                });
+
+            </script>
+
+        </div>
+
+
+        <div class="login-bottom">
+            <button class="sub-button" id="">회원가입</button>
+        </div>
+
+    </div>
+
+    <div id="footer"></div>
+
+    <script>
+        fetch('./footer.html')
+            .then(res => res.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+
+    </script>
+
+</body>
+
+</html>
