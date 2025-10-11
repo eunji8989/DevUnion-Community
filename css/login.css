@@ -84,8 +84,9 @@ body {
     margin-top: 0;
 }
 
-.sub-button {
-    background-color: #f5f5f4;
+.signup-link-button {
     color: #343a40;
     border: 0;
+    text-decoration: none;
+    font-size: 13px;
 }

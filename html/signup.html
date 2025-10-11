@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevUnion</title>
+    <link rel="stylesheet" href="../css/signup.css">
+</head>
+
+<body>
+
+    <div class="signup-container">
+
+        <div class="title">회원가입</div>
+
+        <div class="content">
+            <div>아이디</div>
+            <div>비밀번호</div>
+            <div>비밀번호 확인</div>
+        </div>
+
+        <div class="bottom">
+            <div>가입하기</div>
+        </div>
+
+    </div>
+
+    <div id="footer"></div>
+
+    <script>
+        fetch('./footer.html')
+            .then(res => res.text())
+            .then(data => document.getElementById('footer').innerHTML = data);
+    </script>
+
+</body></html>
