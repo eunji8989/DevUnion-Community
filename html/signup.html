@@ -5,23 +5,89 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DevUnion</title>
-    <link rel="stylesheet" href="../css/signup.css">
+    <link rel="stylesheet" href="../css/login.css">
 </head>
 
 <body>
 
-    <div class="signup-container">
+    <div class="login-container signup-container">
 
-        <div class="title">회원가입</div>
-
-        <div class="content">
-            <div>아이디</div>
-            <div>비밀번호</div>
-            <div>비밀번호 확인</div>
+        <div class="login-title">
+            <h1>회원가입</h1>
         </div>
 
-        <div class="bottom">
-            <div>가입하기</div>
+
+        <div class="login-content signup-content">
+
+            <form>
+                <input type="text" id="id" class="login-button" placeholder="사용할 아이디를 입력하세요">
+                <input type="password" id="pw" class="login-button mt-0" placeholder="사용할 비밀번호를 입력하세요">
+                <input type="password" id="chkpw" class="login-button mt-0" placeholder="비밀번호를 한번 더 입력하세요">
+                
+                <div style="margin: 17px">
+                    <hr>
+                </div>
+                
+                <button type="submit" class="login-button" id="signup-submit">가입하기</button>
+
+            </form>
+
+            <script>
+                const loginSubmit = document.getElementById('signup-submit');
+                const idInput = document.getElementById('id');
+                const pwInput = document.getElementById('pw');
+                const chkpwInput = document.getElementById('chkpw');
+
+                loginSubmit.addEventListener('click', async (e) => {
+                    e.preventDefault();
+
+                    const id = idInput.value.trim();
+                    const pw = pwInput.value.trim();
+                    const chkpw = chkpwInput.value.trim();
+
+                    
+                    if (pw != chkpw) {
+                        alert("비밀번호 오류");
+                        idInput.value = "";
+                        pwInput.value = "";
+                        chkpwInput.value = "";
+                        return;
+                    }
+                    if (!id || !pw) {
+                        alert("아이디와 비밀번호를 모두 입력하세요");
+                        idInput.value = "";
+                        pwInput.value = "";
+                        chkpwInput.value = "";
+                        return;
+                    }
+
+                    try {
+                        await fetch('/api/login', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                id,
+                                pw
+                            })
+                        });
+
+                        // 백엔드 연결이후 수정해야함
+                        localStorage.setItem('isLoggedIn', 'true');
+                        window.location.href = '../index.html';
+
+                    } catch (err) {
+                        console.error(err);
+                        alert("로그인 중 오류가 발생했습니다");
+                        idInput.value = "";
+                        pwInput.value = "";
+                        chkpwInput.value = "";
+                    }
+                });
+            </script>
+
+
         </div>
 
     </div>

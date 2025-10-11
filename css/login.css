@@ -90,3 +90,11 @@ body {
     text-decoration: none;
     font-size: 13px;
 }
+
+.signup-content {
+    height: 420px;
+}
+
+.signup-container {
+    margin: 60px auto;
+}
