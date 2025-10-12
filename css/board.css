@@ -1,11 +1,14 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
 body {
-    margin: auto;
-    background-color: #F5F5F4;
-    box-sizing: border-box;
-    min-height: 100vh;
+    background-color: #f5f5f4;
     display: flex;
     flex-direction: column;
-    margin: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
 }
 
 .nav-container {
@@ -15,6 +18,7 @@ body {
     box-sizing: border-box;
     margin-top: 0;
 }
+
 .nav-container button {
     border: 0;
     background-color: #f5f5f4;
@@ -27,6 +31,7 @@ body {
 .nav-img {
     height: 70px;
 }
+
 .footer-container {
     width: 100vw;
     background-color: dimgray;
@@ -35,6 +40,7 @@ body {
     color: #fff;
     padding: 10px 0;
 }
+
 .footer-container p {
     margin: 5px;
 }
@@ -42,7 +48,9 @@ body {
 .index-container {
     width: 80%;
     margin: 0 auto;
-    flex: 1;
+    flex: 1; /* body의 flex 안에서 남은 공간 채움 */
+    display: flex;
+    flex-direction: column; /* 내부(board-container)를 세로 정렬 */
 }
 
 .footer-link {
@@ -58,6 +66,92 @@ body {
     margin: 0 10px;
 }
 
+.board-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* index-container 안에서 높이 차지 */
+}
+
+.board-title {
+    width: 100%;
+    margin: 10px auto;
+    text-align: center;
+}
+
+.board-title h2,
+p {
+    margin: 0;
+}
+
+.board-content {
+    flex: 1;
+    background: #f5f5f4;
+    margin-top: 10px;
+    box-sizing: border-box;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+table {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: #fff;
+    table-layout: fixed;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+th {
+    background-color: #f5f5f4;
+}
+
+th:nth-child(1),
+td:nth-child(1) {
+    width: 10%;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+    width: 50%;
+    text-align: left;
+    padding-left: 10px;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+    width: 20%;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+    width: 20%;
+}
+
+.board-bottom {
+    margin-top: auto;
+    width: 100%;
+/*    background-color: lightgrey;*/
+    height: 78px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 800px;
+/*
+    display: flex;
+    justify-content: flex-end;
+*/
+    text-align: center;
+}
+
 @media (max-width: 600px) {
     .nav-container {
         flex-direction: column;
@@ -69,41 +163,14 @@ body {
     }
 }
 
-.board-container {
-    width: 100%;
-    max-width: 800px;
-    margin: auto;
-    box-sizing: border-box;
+.create-button {
+/*    display: block;*/
+    text-align: end;
+    margin: 5px 5px;
+    margin-top: 15px;
+    font-size: 13px;
 }
 
-.board-title {
-    width: 100%;
-    margin: 10px auto;
-    text-align: center;
-}
-.board-title h3,p {
-    margin: 0;
-}
-
-.board-content {
-    width: 100%;
-    background: grey;
-    height: 420px;
-    margin-top: 30px;
-    box-sizing: border-box;
-}
-
-.board-bottom {
-    width: 100%;
-    background-color: lightgrey;
-    margin: auto;
-    height: 97px;
-    padding: 15px;
-    box-sizing: border-box;
-}
-
-.boards {
-    width: 100%;
-    height: 90px;
-    margin: 10px auto;
+.page-button {
+    font-size: 13px;
 }
